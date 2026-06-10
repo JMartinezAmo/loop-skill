@@ -54,7 +54,7 @@
       "id": "F08",
       "title": "Toolchain dev documentado e instalable",
       "detail": "scripts/setup-dev.sh que detecta shellcheck/bats-core y muestra el comando brew para instalarlos (no los instala solo: imprime instrucciones). verify.sh ya degrada a bash -n sin shellcheck.",
-      "status": "pending",
+      "status": "pass",
       "verify": "test -x scripts/setup-dev.sh && scripts/setup-dev.sh >/dev/null"
     },
     {

@@ -17,13 +17,15 @@
 - [x] F05 (iter 5, 2026-06-10): templates/PROMPT.template.md — prompt para ralph
   headless (objetivo 1-feature, contexto mínimo ordenado, prohibiciones, formato
   de salida con verify+commit). verify 0, gate verde.
+- [x] F08 (iter 6, 2026-06-10): scripts/setup-dev.sh — detecta bash/jq/git
+  (requeridos) y shellcheck/bats (recomendados), imprime `brew install` sin
+  ejecutarlo; exit 0 informativo. verify 0, gate verde.
 
 ## In Progress
 - (nada)
 
 ## Not Started
-- F08 (toolchain), F06 (skill), F07 (README), F10, F09, F11, F12 (cierre).
-  Ver feature-list.json.
+- F06 (skill), F07 (README), F10, F09, F11, F12 (cierre). Ver feature-list.json.
 
 ## Known Issues
 - shellcheck y bats NO están instalados en esta máquina (verificado 2026-06-10).
