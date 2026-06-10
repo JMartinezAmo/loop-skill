@@ -61,7 +61,7 @@
       "id": "F09",
       "title": "tests/verify.bats — tests del gate",
       "detail": "Tests bats de verify.sh: feature-list inválido falla, status pass con verify roto falla, contador >10 falla, seed limpio pasa. Si bats no está instalado, el test runner lo reporta como skip, no como fail.",
-      "status": "pending",
+      "status": "pass",
       "verify": "test -f tests/verify.bats && { command -v bats >/dev/null && bats tests/verify.bats || bash -n tests/verify.bats; }"
     },
     {

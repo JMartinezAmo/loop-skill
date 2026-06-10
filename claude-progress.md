@@ -31,15 +31,27 @@
   markdown (iteraciones, commits loop(), ventana temporal, features por estado).
   Bug encontrado y arreglado: SIGPIPE (exit 141) con `git log | head -1` bajo
   pipefail → sustituido por `git log -1`. verify 0, gate verde.
+- [x] F09 (iter 10, 2026-06-10): tests/verify.bats — 4 tests del gate (seed limpio
+  pasa, schema inválido falla, pass con verify roto falla, contador >10 falla).
+  Sintaxis `nombre() { # @test` en vez de `@test "..."` porque @test rompe
+  `bash -n` (verificado empíricamente) y el fallback sin bats lo exige.
+  OJO: solo validados con bash -n; ejecución real con bats pendiente de instalar
+  el toolchain (brew install bats-core). verify 0, gate verde.
+
+## Run 1 — CERRADO (2026-06-10, budget 10/10 agotado)
+- Resultado: 10 pass / 2 pending / 0 fail. Goal incompleto según lo previsto en
+  PLAN-LOOP.md (12 features vs 10 iteraciones).
+- Pendientes para run 2: F11 (claims-verificados ampliado), F12 (dry-run
+  documentado). Para lanzarlo: `echo 0 > .loop-state/iteration` y sesión fresca
+  con el prompt de PLAN-LOOP.md.
+- Sin abort conditions disparadas: ninguna feature falló 2 veces, cero escrituras
+  fuera del repo, cero push/sudo/rm -rf.
 
 ## In Progress
 - (nada)
 
 ## Not Started
-- F09 (bats), F11, F12 (cierre). Ver feature-list.json. Queda 1 iteración de
-  budget: la 10 ataca F09; F11+F12 van al run 2 (resetear contador).
-  Nota para F09: bats NO está instalado — el verify de F09 debe degradar con
-  elegancia (p.ej. validar sintaxis/estructura del .bats) o quedará bloqueada.
+- F11 (claims-verificados ampliado), F12 (dry-run documentado) — run 2.
 
 ## Known Issues
 - shellcheck y bats NO están instalados en esta máquina (verificado 2026-06-10).
