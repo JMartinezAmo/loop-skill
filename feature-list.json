@@ -33,7 +33,7 @@
       "id": "F05",
       "title": "templates/PROMPT.template.md",
       "detail": "Plantilla de prompt para loop ralph headless (loop-local.sh): objetivo, contexto mínimo a leer, qué NO hacer, formato de salida.",
-      "status": "pending",
+      "status": "pass",
       "verify": "test -f templates/PROMPT.template.md"
     },
     {

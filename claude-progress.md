@@ -14,12 +14,15 @@
 - [x] F01 (iter 4, 2026-06-10): scripts/preflight.sh — ritual automatizado (pwd,
   progress In Progress/Known Issues vía awk, git log -10, verify.sh tail, siguiente
   pending). Ejecutable, bash 3.2, set -euo pipefail. verify 0, gate verde.
+- [x] F05 (iter 5, 2026-06-10): templates/PROMPT.template.md — prompt para ralph
+  headless (objetivo 1-feature, contexto mínimo ordenado, prohibiciones, formato
+  de salida con verify+commit). verify 0, gate verde.
 
 ## In Progress
 - (nada)
 
 ## Not Started
-- F05, F08, F06 (skill), F07 (README), F10, F09, F11, F12 (cierre).
+- F08 (toolchain), F06 (skill), F07 (README), F10, F09, F11, F12 (cierre).
   Ver feature-list.json.
 
 ## Known Issues
