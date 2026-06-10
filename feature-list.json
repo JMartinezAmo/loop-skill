@@ -47,7 +47,7 @@
       "id": "F07",
       "title": "README.md — guía de uso del harness",
       "detail": "Cómo usar: /loop interactivo (recomendado), scripts/loop-local.sh headless, Desktop scheduled tasks. Incluye el prompt de arranque para sesión fresca y la tabla de cuándo usar cada modo (del playbook §8).",
-      "status": "pending",
+      "status": "pass",
       "verify": "grep -qi '/loop' README.md && grep -q 'loop-local.sh' README.md"
     },
     {

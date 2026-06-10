@@ -24,12 +24,16 @@
   (frontmatter name+description) que bootstrapea el harness: templates, checklist
   verificable, gate, 3 modos de ejecución, guardrails no relajables. Copia al
   vault SOLO a mano. verify 0, gate verde.
+- [x] F07 (iter 8, 2026-06-10): README.md — estructura, tabla de modos (/loop,
+  loop-local, Desktop), prompt de arranque, ciclo de un run, bootstrap en otro
+  repo. verify 0, gate verde.
 
 ## In Progress
 - (nada)
 
 ## Not Started
-- F07 (README), F10, F09, F11, F12 (cierre). Ver feature-list.json.
+- F10 (guardrails-report), F09 (bats), F11, F12 (cierre). Ver feature-list.json.
+  Con budget 8/10, este run cubrirá F10 y F09; F11+F12 quedan para el run 2.
 
 ## Known Issues
 - shellcheck y bats NO están instalados en esta máquina (verificado 2026-06-10).
