@@ -26,7 +26,7 @@
       "id": "F04",
       "title": "templates/loop.template.md",
       "detail": "Plantilla de .claude/loop.md genérica para cualquier proyecto: ritual de arranque, una-feature-por-iteración, verify gate, commit, budget y abort conditions parametrizables.",
-      "status": "pending",
+      "status": "pass",
       "verify": "test -f templates/loop.template.md && [ $(wc -c < templates/loop.template.md) -lt 25000 ]"
     },
     {
