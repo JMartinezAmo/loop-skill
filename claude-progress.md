@@ -5,13 +5,15 @@
   git init, CLAUDE.md, SPEC.md, feature-list.json (F01-F12 pending),
   .claude/loop.md, .claude/settings.json, scripts/verify.sh,
   scripts/loop-local.sh, PLAN-LOOP.md, docs/claims-verificados.md.
+- [x] F02 (iter 1, 2026-06-10): templates/claude-progress.template.md — plantilla
+  genérica del patrón Anthropic con placeholders. verify 0, gate completo verde.
 
 ## In Progress
-- (nada — el loop aún no ha arrancado)
+- (nada)
 
 ## Not Started
-- F01..F12 — ver feature-list.json. Orden sugerido: F02→F03→F04 (templates base),
-  F01 (preflight), F05, F08, F06 (skill), F07 (README), F10, F09, F11, F12 (cierre).
+- F03→F04 (templates base), F01 (preflight), F05, F08, F06 (skill), F07 (README),
+  F10, F09, F11, F12 (cierre). Ver feature-list.json.
 
 ## Known Issues
 - shellcheck y bats NO están instalados en esta máquina (verificado 2026-06-10).

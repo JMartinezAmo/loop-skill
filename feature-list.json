@@ -12,7 +12,7 @@
       "id": "F02",
       "title": "templates/claude-progress.template.md",
       "detail": "Plantilla genérica del patrón Anthropic (§5 del playbook): Completed/In Progress/Not Started/Known Issues/Architecture Decisions/Files Modified, con placeholders <...>.",
-      "status": "pending",
+      "status": "pass",
       "verify": "grep -q '## Architecture Decisions' templates/claude-progress.template.md && grep -q '## In Progress' templates/claude-progress.template.md"
     },
     {
