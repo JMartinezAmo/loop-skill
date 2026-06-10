@@ -82,7 +82,7 @@
       "id": "F12",
       "title": "Dry-run del ciclo completo documentado",
       "detail": "Tras completar F01-F11: ejecutar guardrails-report.sh, volcar el resumen del run en claude-progress.md (sección 'Dry-run'), y dejar verify.sh global en verde. Es la feature de cierre.",
-      "status": "pending",
+      "status": "pass",
       "verify": "grep -qi 'dry-run' claude-progress.md"
     }
   ]

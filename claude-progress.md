@@ -55,11 +55,28 @@
   sin prompts de permisos, cap diario). Claim "Monitor pendiente" movido a verificado.
   verify 0, gate verde (11 pass / 1 pending).
 
+- [x] F12 (run 2, iter 2, 2026-06-10): dry-run del ciclo completo documentado (sección
+  Dry-run abajo) con la salida real de guardrails-report.sh. Cierre del goal: 12/12 pass.
+
+## Dry-run (F12 — ciclo completo, 2026-06-10)
+
+Salida real de `scripts/guardrails-report.sh` ejecutado en la iteración 2 del run 2,
+con F12 aún pending (se marcó pass justo después; gate final 12/12 verde):
+
+- Iteraciones consumidas: 2/10 (run 2; el run 1 agotó 10/10)
+- Features: 11 pass / 1 pending / 0 fail (de 12) en el momento del report
+- Commits acumulados con prefijo loop(): 11 (F01–F11)
+- Ventana: 2026-06-10 08:45:17 +0200 → 2026-06-10 09:48:43 +0200
+- Ciclo demostrado: preflight → feature → verify gate → commit → progress → report,
+  dos runs, reset de contador entre runs, cero violaciones de guardrails
+  (sin push/sudo/rm -rf, sin escrituras fuera del repo, budget respetado).
+
 ## In Progress
 - (nada)
 
 ## Not Started
-- F12 (dry-run documentado) — siguiente.
+- (nada — goal completo; ideas para run 3 en Known Issues: guard de recursión
+  verify↔preflight, instalar shellcheck/bats y ejecutar verify.bats real)
 
 ## Known Issues
 - shellcheck y bats NO están instalados en esta máquina (verificado 2026-06-10).
