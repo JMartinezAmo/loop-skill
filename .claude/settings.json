@@ -1,0 +1,29 @@
+{
+  "permissions": {
+    "deny": [
+      "Bash(rm -rf:*)",
+      "Bash(sudo:*)",
+      "Bash(git push:*)",
+      "Write(//Users/TCgrass/.claude/**)",
+      "Edit(//Users/TCgrass/.claude/**)",
+      "Write(//Users/TCgrass/Projects/claude-code-vault/**)",
+      "Edit(//Users/TCgrass/Projects/claude-code-vault/**)"
+    ],
+    "allow": [
+      "Bash(jq:*)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(git log:*)",
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(shellcheck:*)",
+      "Bash(bash -n:*)",
+      "Bash(scripts/verify.sh)",
+      "Bash(scripts/preflight.sh)",
+      "Bash(scripts/guardrails-report.sh)",
+      "Bash(scripts/setup-dev.sh)",
+      "WebFetch(domain:code.claude.com)",
+      "WebFetch(domain:docs.claude.com)"
+    ]
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "$schema_doc": "Cada feature: id (F##), title, detail, status (pending|pass|fail), verify (comando bash; exit 0 = pass). Solo scripts/verify.sh autoriza status=pass.",
+  "features": [
+    {
+      "id": "F01",
+      "title": "scripts/preflight.sh — ritual de arranque automatizado",
+      "detail": "Ejecuta el ritual de CLAUDE.md: pwd, resumen de claude-progress.md, git log -10, verify.sh, y muestra la siguiente feature pending de feature-list.json. Salida legible en una pantalla.",
+      "status": "pending",
+      "verify": "test -x scripts/preflight.sh && scripts/preflight.sh >/dev/null"
+    },
+    {
+      "id": "F02",
+      "title": "templates/claude-progress.template.md",
+      "detail": "Plantilla genérica del patrón Anthropic (§5 del playbook): Completed/In Progress/Not Started/Known Issues/Architecture Decisions/Files Modified, con placeholders <...>.",
+      "status": "pending",
+      "verify": "grep -q '## Architecture Decisions' templates/claude-progress.template.md && grep -q '## In Progress' templates/claude-progress.template.md"
+    },
+    {
+      "id": "F03",
+      "title": "templates/feature-list.template.json",
+      "detail": "Plantilla del checklist verificable con el mismo schema que este archivo y 2 features de ejemplo.",
+      "status": "pending",
+      "verify": "jq -e '.features | type == \"array\"' templates/feature-list.template.json >/dev/null"
+    },
+    {
+      "id": "F04",
+      "title": "templates/loop.template.md",
+      "detail": "Plantilla de .claude/loop.md genérica para cualquier proyecto: ritual de arranque, una-feature-por-iteración, verify gate, commit, budget y abort conditions parametrizables.",
+      "status": "pending",
+      "verify": "test -f templates/loop.template.md && [ $(wc -c < templates/loop.template.md) -lt 25000 ]"
+    },
+    {
+      "id": "F05",
+      "title": "templates/PROMPT.template.md",
+      "detail": "Plantilla de prompt para loop ralph headless (loop-local.sh): objetivo, contexto mínimo a leer, qué NO hacer, formato de salida.",
+      "status": "pending",
+      "verify": "test -f templates/PROMPT.template.md"
+    },
+    {
+      "id": "F06",
+      "title": "skills/loop-harness/SKILL.md — skill empaquetable",
+      "detail": "Skill formato agentskills.io (frontmatter name+description) que bootstrapea el harness en cualquier repo: copia templates, crea .loop-state, git init si falta, explica /loop vs loop-local vs Desktop. Pensada para copiarla al vault A MANO (el loop no escribe en el vault).",
+      "status": "pending",
+      "verify": "grep -q '^name:' skills/loop-harness/SKILL.md && grep -q '^description:' skills/loop-harness/SKILL.md"
+    },
+    {
+      "id": "F07",
+      "title": "README.md — guía de uso del harness",
+      "detail": "Cómo usar: /loop interactivo (recomendado), scripts/loop-local.sh headless, Desktop scheduled tasks. Incluye el prompt de arranque para sesión fresca y la tabla de cuándo usar cada modo (del playbook §8).",
+      "status": "pending",
+      "verify": "grep -qi '/loop' README.md && grep -q 'loop-local.sh' README.md"
+    },
+    {
+      "id": "F08",
+      "title": "Toolchain dev documentado e instalable",
+      "detail": "scripts/setup-dev.sh que detecta shellcheck/bats-core y muestra el comando brew para instalarlos (no los instala solo: imprime instrucciones). verify.sh ya degrada a bash -n sin shellcheck.",
+      "status": "pending",
+      "verify": "test -x scripts/setup-dev.sh && scripts/setup-dev.sh >/dev/null"
+    },
+    {
+      "id": "F09",
+      "title": "tests/verify.bats — tests del gate",
+      "detail": "Tests bats de verify.sh: feature-list inválido falla, status pass con verify roto falla, contador >10 falla, seed limpio pasa. Si bats no está instalado, el test runner lo reporta como skip, no como fail.",
+      "status": "pending",
+      "verify": "test -f tests/verify.bats && { command -v bats >/dev/null && bats tests/verify.bats || bash -n tests/verify.bats; }"
+    },
+    {
+      "id": "F10",
+      "title": "scripts/guardrails-report.sh — audit trail",
+      "detail": "Resumen post-run: iteraciones consumidas, commits del run (git log desde el tag/fecha de inicio), features que cambiaron de estado, tiempo total. Salida markdown apta para pegar en progress.",
+      "status": "pending",
+      "verify": "test -x scripts/guardrails-report.sh && scripts/guardrails-report.sh >/dev/null"
+    },
+    {
+      "id": "F11",
+      "title": "docs/claims-verificados.md ampliado",
+      "detail": "Añadir verificación de claims [≈]/[⚠] restantes del playbook usables por el harness: /goal de Claude Code (docs/en/goal), Monitor tool, Routines cloud. Cada claim con fuente oficial o 'pendiente de verificar'.",
+      "status": "pending",
+      "verify": "grep -qi 'goal' docs/claims-verificados.md && grep -qi 'monitor' docs/claims-verificados.md"
+    },
+    {
+      "id": "F12",
+      "title": "Dry-run del ciclo completo documentado",
+      "detail": "Tras completar F01-F11: ejecutar guardrails-report.sh, volcar el resumen del run en claude-progress.md (sección 'Dry-run'), y dejar verify.sh global en verde. Es la feature de cierre.",
+      "status": "pending",
+      "verify": "grep -qi 'dry-run' claude-progress.md"
+    }
+  ]
+}

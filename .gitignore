@@ -1,0 +1,5 @@
+codedb.snapshot
+.loop-state/
+loop.log
+*.log
+.DS_Store

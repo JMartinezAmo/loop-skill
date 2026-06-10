@@ -1,0 +1,30 @@
+# Session Progress
+
+## Completed Features
+- [x] SEED: estructura del harness creada a mano (sesión de setup, 2026-06-10):
+  git init, CLAUDE.md, SPEC.md, feature-list.json (F01-F12 pending),
+  .claude/loop.md, .claude/settings.json, scripts/verify.sh,
+  scripts/loop-local.sh, PLAN-LOOP.md, docs/claims-verificados.md.
+
+## In Progress
+- (nada — el loop aún no ha arrancado)
+
+## Not Started
+- F01..F12 — ver feature-list.json. Orden sugerido: F02→F03→F04 (templates base),
+  F01 (preflight), F05, F08, F06 (skill), F07 (README), F10, F09, F11, F12 (cierre).
+
+## Known Issues
+- shellcheck y bats NO están instalados en esta máquina (verificado 2026-06-10).
+  verify.sh degrada a `bash -n`. F08 documenta la instalación.
+
+## Architecture Decisions
+- Stack bash 3.2-compatible + jq (jq verificado en /usr/bin/jq). Sin frameworks.
+- Solo scripts/verify.sh autoriza status=pass: re-ejecuta el comando `verify` de
+  cada feature marcada pass (evaluator separado del generator, playbook §7).
+- Budget duro: 10 iteraciones por run en `.loop-state/iteration`. verify.sh falla si se supera.
+- Expiración de /loop tasks: 7 días según docs oficiales (el playbook decía 3 — corregido,
+  ver docs/claims-verificados.md).
+- El loop NUNCA escribe en el vault ni en ~/.claude global (deny rules en .claude/settings.json).
+
+## Files Modified (last session)
+(seed inicial — ver git log)
