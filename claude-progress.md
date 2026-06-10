@@ -57,6 +57,14 @@
 
 - [x] F12 (run 2, iter 2, 2026-06-10): dry-run del ciclo completo documentado (sección
   Dry-run abajo) con la salida real de guardrails-report.sh. Cierre del goal: 12/12 pass.
+- [x] F13 (run 2, iter 3, 2026-06-10, a petición directa del usuario): skill
+  loop-harness reescrita como paquete autocontenido — SKILL.md con 3 fases
+  (entrevista de diseño → bootstrap → lanzamiento), 4 templates y 4 scripts
+  embebidos en skills/loop-harness/. El verify.template.sh embebido incorpora
+  el guard anti-recursión LOOP_VERIFY_NESTED (fix que en este repo sigue
+  pendiente para run 3). Instalada en ~/.claude/skills/loop-harness/ con
+  autorización explícita del usuario (escritura fuera del repo, hecha FUERA
+  del contexto del loop).
 
 ## Dry-run (F12 — ciclo completo, 2026-06-10)
 

@@ -84,6 +84,13 @@
       "detail": "Tras completar F01-F11: ejecutar guardrails-report.sh, volcar el resumen del run en claude-progress.md (sección 'Dry-run'), y dejar verify.sh global en verde. Es la feature de cierre.",
       "status": "pass",
       "verify": "grep -qi 'dry-run' claude-progress.md"
+    },
+    {
+      "id": "F13",
+      "title": "skills/loop-harness autocontenida (fase de diseño + assets embebidos)",
+      "detail": "SKILL.md con 3 fases (entrevista de diseño, bootstrap, lanzamiento) y todos los assets embebidos en la carpeta de la skill: 4 templates + 4 scripts (verify con guard anti-recursión LOOP_VERIFY_NESTED). Instalable en ~/.claude/skills sin depender de este repo.",
+      "status": "pass",
+      "verify": "grep -q \"Fase 1\" skills/loop-harness/SKILL.md && grep -q \"Fase 3\" skills/loop-harness/SKILL.md && test -f skills/loop-harness/templates/feature-list.template.json && test -f skills/loop-harness/templates/loop.template.md && test -f skills/loop-harness/scripts/verify.template.sh && bash -n skills/loop-harness/scripts/verify.template.sh && grep -q LOOP_VERIFY_NESTED skills/loop-harness/scripts/verify.template.sh"
     }
   ]
 }
