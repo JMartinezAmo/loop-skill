@@ -9,9 +9,10 @@ Convierte "ponte a programar solo" en un loop seguro: **una feature por
 iteración, un comando `verify` cuyo exit 0 es la única forma de marcar pass,
 budget duro de iteraciones, y memoria persistente entre iteraciones**.
 
-Esta skill es autocontenida: todos los archivos que necesita están junto a
-este SKILL.md (instalación estándar: `~/.claude/skills/loop-harness/`).
-No requiere ningún otro repo.
+Esta skill es autocontenida: todos los archivos que necesita (`templates/` y
+`scripts/`) están en la carpeta de la skill, junto a este SKILL.md — localízalos
+ahí, donde sea que esté instalada (`~/.claude/skills/loop-harness/`, la caché
+de plugins, etc.). No requiere ningún otro repo.
 
 Trabaja en TRES fases, en orden. No saltes a la fase 2 sin cerrar la 1.
 
