@@ -3,11 +3,13 @@
     "deny": [
       "Bash(rm -rf:*)",
       "Bash(sudo:*)",
-      "Bash(git push:*)",
       "Write(//Users/TCgrass/.claude/**)",
       "Edit(//Users/TCgrass/.claude/**)",
       "Write(//Users/TCgrass/Projects/claude-code-vault/**)",
       "Edit(//Users/TCgrass/Projects/claude-code-vault/**)"
+    ],
+    "ask": [
+      "Bash(git push:*)"
     ],
     "allow": [
       "Bash(jq:*)",

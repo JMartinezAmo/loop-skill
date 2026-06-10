@@ -28,7 +28,10 @@ Spec: `SPEC.md`. Plan del loop activo: `PLAN-LOOP.md`.
 - Budget: **máx 10 iteraciones por run** (`.loop-state/iteration`). Superado → STOP y reporta.
 - PROHIBIDO escribir fuera de este repo. En particular: `~/.claude/` global,
   `~/Projects/claude-code-vault/`. Si una tarea lo pide → STOP y reporta.
-- PROHIBIDO: `git push`, `rm -rf`, `sudo`.
+- PROHIBIDO: `rm -rf`, `sudo`.
+- `git push`: el **loop autónomo nunca lo hace** (en headless la regla `ask` se
+  auto-deniega). En sesión interactiva se permite SOLO con petición expresa del
+  usuario, vía prompt de permiso (`ask` en `.claude/settings.json`).
 - Red: solo docs oficiales (code.claude.com / docs.claude.com).
 - Claims del playbook sin verificar en docs oficiales se documentan como
   "pendiente de verificar" en `docs/claims-verificados.md`, nunca como hechos.
