@@ -95,6 +95,11 @@ con F12 aún pending (se marcó pass justo después; gate final 12/12 verde):
   tarda ~2 min. Candidato a guard con env var (ej. LOOP_VERIFY_NESTED=1) en run 3.
 
 ## Architecture Decisions
+- 2026-06-10: la skill loop-harness se distribuye como plugin marketplace desde
+  github.com/JMartinezAmo/loop-harness (local ~/Projects/loop-harness; validado
+  con `claude plugin validate`). ESA es ahora la fuente de verdad de la skill;
+  este repo queda como taller del harness. Publicar cambios = editar allí +
+  bump de version en plugin.json + push.
 - Stack bash 3.2-compatible + jq (jq verificado en /usr/bin/jq). Sin frameworks.
 - Solo scripts/verify.sh autoriza status=pass: re-ejecuta el comando `verify` de
   cada feature marcada pass (evaluator separado del generator, playbook §7).
