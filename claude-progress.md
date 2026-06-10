@@ -11,13 +11,16 @@
   que feature-list.json ($schema_doc + features[]) con 2 ejemplos. verify 0, gate verde.
 - [x] F04 (iter 3, 2026-06-10): templates/loop.template.md — loop.md genérico con
   placeholders (MAX_ITER, rutas, stack); 2.5KB < 25KB. verify 0, gate verde.
+- [x] F01 (iter 4, 2026-06-10): scripts/preflight.sh — ritual automatizado (pwd,
+  progress In Progress/Known Issues vía awk, git log -10, verify.sh tail, siguiente
+  pending). Ejecutable, bash 3.2, set -euo pipefail. verify 0, gate verde.
 
 ## In Progress
 - (nada)
 
 ## Not Started
-- F01 (preflight), F05, F08, F06 (skill), F07 (README), F10, F09, F11, F12
-  (cierre). Ver feature-list.json.
+- F05, F08, F06 (skill), F07 (README), F10, F09, F11, F12 (cierre).
+  Ver feature-list.json.
 
 ## Known Issues
 - shellcheck y bats NO están instalados en esta máquina (verificado 2026-06-10).

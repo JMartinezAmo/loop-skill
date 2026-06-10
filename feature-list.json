@@ -5,7 +5,7 @@
       "id": "F01",
       "title": "scripts/preflight.sh — ritual de arranque automatizado",
       "detail": "Ejecuta el ritual de CLAUDE.md: pwd, resumen de claude-progress.md, git log -10, verify.sh, y muestra la siguiente feature pending de feature-list.json. Salida legible en una pantalla.",
-      "status": "pending",
+      "status": "pass",
       "verify": "test -x scripts/preflight.sh && scripts/preflight.sh >/dev/null"
     },
     {
