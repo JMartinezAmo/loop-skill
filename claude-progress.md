@@ -7,12 +7,14 @@
   scripts/loop-local.sh, PLAN-LOOP.md, docs/claims-verificados.md.
 - [x] F02 (iter 1, 2026-06-10): templates/claude-progress.template.md — plantilla
   genérica del patrón Anthropic con placeholders. verify 0, gate completo verde.
+- [x] F03 (iter 2, 2026-06-10): templates/feature-list.template.json — mismo schema
+  que feature-list.json ($schema_doc + features[]) con 2 ejemplos. verify 0, gate verde.
 
 ## In Progress
 - (nada)
 
 ## Not Started
-- F03→F04 (templates base), F01 (preflight), F05, F08, F06 (skill), F07 (README),
+- F04 (template loop.md), F01 (preflight), F05, F08, F06 (skill), F07 (README),
   F10, F09, F11, F12 (cierre). Ver feature-list.json.
 
 ## Known Issues

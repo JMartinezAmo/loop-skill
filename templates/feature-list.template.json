@@ -1,0 +1,19 @@
+{
+  "$schema_doc": "Cada feature: id (F##), title, detail, status (pending|pass|fail), verify (comando bash; exit 0 = pass). Solo scripts/verify.sh autoriza status=pass.",
+  "features": [
+    {
+      "id": "F01",
+      "title": "<título corto de la feature>",
+      "detail": "<qué debe existir/hacer cuando esté completa, en términos verificables>",
+      "status": "pending",
+      "verify": "test -f <ruta/al/artefacto> && grep -q '<contenido esperado>' <ruta/al/artefacto>"
+    },
+    {
+      "id": "F02",
+      "title": "<segunda feature de ejemplo>",
+      "detail": "<criterio de aceptación ejecutable; evita criterios subjetivos no automatizables>",
+      "status": "pending",
+      "verify": "bash -n <ruta/al/script.sh>"
+    }
+  ]
+}

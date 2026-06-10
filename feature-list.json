@@ -19,7 +19,7 @@
       "id": "F03",
       "title": "templates/feature-list.template.json",
       "detail": "Plantilla del checklist verificable con el mismo schema que este archivo y 2 features de ejemplo.",
-      "status": "pending",
+      "status": "pass",
       "verify": "jq -e '.features | type == \"array\"' templates/feature-list.template.json >/dev/null"
     },
     {
