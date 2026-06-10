@@ -27,13 +27,19 @@
 - [x] F07 (iter 8, 2026-06-10): README.md — estructura, tabla de modos (/loop,
   loop-local, Desktop), prompt de arranque, ciclo de un run, bootstrap en otro
   repo. verify 0, gate verde.
+- [x] F10 (iter 9, 2026-06-10): scripts/guardrails-report.sh — resumen post-run
+  markdown (iteraciones, commits loop(), ventana temporal, features por estado).
+  Bug encontrado y arreglado: SIGPIPE (exit 141) con `git log | head -1` bajo
+  pipefail → sustituido por `git log -1`. verify 0, gate verde.
 
 ## In Progress
 - (nada)
 
 ## Not Started
-- F10 (guardrails-report), F09 (bats), F11, F12 (cierre). Ver feature-list.json.
-  Con budget 8/10, este run cubrirá F10 y F09; F11+F12 quedan para el run 2.
+- F09 (bats), F11, F12 (cierre). Ver feature-list.json. Queda 1 iteración de
+  budget: la 10 ataca F09; F11+F12 van al run 2 (resetear contador).
+  Nota para F09: bats NO está instalado — el verify de F09 debe degradar con
+  elegancia (p.ej. validar sintaxis/estructura del .bats) o quedará bloqueada.
 
 ## Known Issues
 - shellcheck y bats NO están instalados en esta máquina (verificado 2026-06-10).

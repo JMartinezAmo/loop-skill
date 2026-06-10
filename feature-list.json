@@ -68,7 +68,7 @@
       "id": "F10",
       "title": "scripts/guardrails-report.sh — audit trail",
       "detail": "Resumen post-run: iteraciones consumidas, commits del run (git log desde el tag/fecha de inicio), features que cambiaron de estado, tiempo total. Salida markdown apta para pegar en progress.",
-      "status": "pending",
+      "status": "pass",
       "verify": "test -x scripts/guardrails-report.sh && scripts/guardrails-report.sh >/dev/null"
     },
     {
