@@ -75,7 +75,7 @@
       "id": "F11",
       "title": "docs/claims-verificados.md ampliado",
       "detail": "Añadir verificación de claims [≈]/[⚠] restantes del playbook usables por el harness: /goal de Claude Code (docs/en/goal), Monitor tool, Routines cloud. Cada claim con fuente oficial o 'pendiente de verificar'.",
-      "status": "pending",
+      "status": "pass",
       "verify": "grep -qi 'goal' docs/claims-verificados.md && grep -qi 'monitor' docs/claims-verificados.md"
     },
     {

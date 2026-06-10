@@ -47,15 +47,27 @@
 - Sin abort conditions disparadas: ninguna feature falló 2 veces, cero escrituras
   fuera del repo, cero push/sudo/rm -rf.
 
+- [x] F11 (run 2, iter 1, 2026-06-10): docs/claims-verificados.md ampliado con 3 tablas
+  nuevas verificadas contra docs oficiales (code.claude.com): /goal (v2.1.139+, wrapper
+  de Stop hook prompt-based, evaluador Haiku, condición ≤4000 chars, headless con -p),
+  Monitor tool (v2.1.98+, permisos de Bash, no Bedrock/Vertex/Foundry, no se restaura
+  en --resume), Routines cloud (research preview, 3 triggers, mín 1h, fresh clone,
+  sin prompts de permisos, cap diario). Claim "Monitor pendiente" movido a verificado.
+  verify 0, gate verde (11 pass / 1 pending).
+
 ## In Progress
 - (nada)
 
 ## Not Started
-- F11 (claims-verificados ampliado), F12 (dry-run documentado) — run 2.
+- F12 (dry-run documentado) — siguiente.
 
 ## Known Issues
 - shellcheck y bats NO están instalados en esta máquina (verificado 2026-06-10).
   verify.sh degrada a `bash -n`. F08 documenta la instalación.
+- Recursión mutua verify.sh ↔ preflight.sh: el paso 6 de verify.sh re-ejecuta el
+  verify de F01 (preflight.sh), y preflight.sh llama a verify.sh. Termina solo
+  porque preflight tolera el fallo del verify anidado (if/else), pero el gate
+  tarda ~2 min. Candidato a guard con env var (ej. LOOP_VERIFY_NESTED=1) en run 3.
 
 ## Architecture Decisions
 - Stack bash 3.2-compatible + jq (jq verificado en /usr/bin/jq). Sin frameworks.
