@@ -40,7 +40,7 @@
       "id": "F06",
       "title": "skills/loop-harness/SKILL.md — skill empaquetable",
       "detail": "Skill formato agentskills.io (frontmatter name+description) que bootstrapea el harness en cualquier repo: copia templates, crea .loop-state, git init si falta, explica /loop vs loop-local vs Desktop. Pensada para copiarla al vault A MANO (el loop no escribe en el vault).",
-      "status": "pending",
+      "status": "pass",
       "verify": "grep -q '^name:' skills/loop-harness/SKILL.md && grep -q '^description:' skills/loop-harness/SKILL.md"
     },
     {
