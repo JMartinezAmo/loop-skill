@@ -49,6 +49,40 @@ Caveats verificados (`docs/claims-verificados.md` → `/goal`):
 - Condición **≤ 4.000 chars**; **1 goal por sesión**; requiere el trust dialog
   aceptado y no funciona con `disableAllHooks`.
 
+## Loop engineering: qué primitivas cubre este harness
+
+*Loop engineering* es la disciplina de **diseñar el loop que promptea al agente**, en
+vez de promptear al agente directamente. El campo fija una taxonomía de 5 primitivas
++ memoria; este harness es deliberadamente single-agent / single-worktree y cubre un
+subconjunto consciente (honestidad de alcance):
+
+| Primitiva | ¿La cubre? | Cómo / por qué no |
+|---|---|---|
+| **Automations** (loops, schedules) | ✅ Sí | `/loop` + `.claude/loop.md`, `scripts/loop-local.sh`, Desktop scheduled task |
+| **Skills** | ✅ Sí | el propio harness es la skill `loop-harness` (bootstrap + lanzamiento) |
+| **State / memory** | ✅ Sí | `claude-progress.md` (handoff entre iteraciones) + `feature-list.json` (estado verificable) |
+| **Plugins / MCP** | 🟡 Parcial | la skill se empaqueta como plugin; verify de UI vía Playwright / Claude in Chrome MCP es opcional (SKILL.md Fase 1), no orquestación MCP general |
+| **Worktrees** (paralelo) | ❌ No (alcance) | secuencial-acotado por diseño (`SPEC.md` no-goals: sin autonomía multi-día). Expansión "next-tier" documentada, no adoptada |
+| **Sub-agents** (N en paralelo) | ❌ No (alcance) | el cuello sería *review bandwidth*; el harness lo evita a propósito |
+
+Las primitivas no cubiertas (worktrees, sub-agents paralelos, watchdog Hermes) son
+**expansión de alcance, no deuda**. Ver `docs/novedades-2026-06-21.md` §5–§7.
+
+## Los 3 hard-stops (budget de coste)
+
+El consenso de loop engineering fija **tres** topes *pre-ejecución*, no monitorización
+(*"si tu guardrail es monitorizar, no tienes un guardrail"*). Este harness implementa:
+
+1. **Máx iteraciones (duro)** — contador en `.loop-state/iteration`; `scripts/verify.sh`
+   **falla** si se supera (10 por defecto). Con test bats de ello.
+2. **No-progreso mecánico (duro)** — `scripts/no-progress.sh` aborta si N iteraciones
+   consecutivas no cambian el árbol git ni el nº de features `pass` (F15). No depende de
+   que el agente anote sus fallos: es mecánico.
+3. **Techo de coste (proxy documentado)** — Claude Code no expone un gate de tokens/$ por
+   run nativo. El proxy es **iteraciones × modelo**: fija el budget de iteraciones en la
+   Fase 1 pensando en el coste por iteración del modelo en uso. Un techo de $ real va en la
+   capa de orquestación (rate-limit / credential pool), fuera de Claude Code.
+
 ## Prompt de arranque (sesión fresca)
 
 ```

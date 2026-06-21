@@ -7,7 +7,11 @@ description: Diseña y monta un harness de loops de coding acotados (feature-lis
 
 Convierte "ponte a programar solo" en un loop seguro: **una feature por
 iteración, un comando `verify` cuyo exit 0 es la única forma de marcar pass,
-budget duro de iteraciones, y memoria persistente entre iteraciones**.
+budget duro de iteraciones, y memoria persistente entre iteraciones**. Es
+*loop engineering* aplicado: diseñas el loop que promptea al agente (automations
++ skills + state/memory), no prompteas al agente directamente. Cubre un
+subconjunto single-agent / single-worktree a propósito; worktrees paralelos y
+sub-agents quedan fuera de alcance (ver README → "Loop engineering").
 
 Esta skill es autocontenida: todos los archivos que necesita (`templates/` y
 `scripts/`) están en la carpeta de la skill, junto a este SKILL.md — localízalos

@@ -115,9 +115,16 @@ Contador reseteado a 0 al arrancar. Una feature por iteración, commit `loop(F##
   de `/goal` no ejecuta tools (la salida de verify.sh debe quedar en el transcript),
   condición ≤4000 chars, 1 goal/sesión, v2.1.139+. Cierra el gap 🟡-4. verify 0,
   gate 16 pass / 4 pending.
+- [x] F17 (iter 4): vocabulario "loop engineering" adoptado en README.md y SKILL.md.
+  README gana 2 secciones: tabla de las 5 primitivas + memoria (automations/skills/
+  state ✅; plugins-MCP 🟡; worktrees/sub-agents ❌ por decisión de alcance, no deuda)
+  y "Los 3 hard-stops" (máx-iteraciones duro, no-progreso mecánico F15, techo de coste
+  como proxy iteraciones×modelo — Claude Code no tiene gate de $ nativo). Cierra el gap
+  🟡-5 (naming + honestidad de alcance) y nombra los 3 hard-stops del 🔴-2. verify 0,
+  gate 17 pass / 3 pending.
 
 ## In Progress
-- (F17 siguiente)
+- (F18 siguiente)
 
 ## Not Started
 Cola restante del Run 3 (orden sugerido para el loop):

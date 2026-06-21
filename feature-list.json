@@ -117,7 +117,7 @@
       "id": "F17",
       "title": "Vocabulario 'loop engineering' + tabla de primitivas + 3 hard-stops nombrados",
       "detail": "README (y SKILL.md donde encaje) adoptan el termino 'loop engineering'; tabla de las 5 primitivas (+memoria) -automations, worktrees, skills, plugins/MCP, sub-agents, state/memory- declarando cuales cubre este harness y cuales NO por decision de alcance (worktrees, sub-agents paralelos, Hermes). Seccion que nombra los 3 hard-stops: iteracion (duro), no-progreso (F15), y techo de coste via proxy iteraciones x modelo (documentado, no nativo en Claude Code).",
-      "status": "pending",
+      "status": "pass",
       "verify": "grep -qiE 'loop engineering' README.md && grep -qi primitiv README.md && grep -qiE 'no-progreso|no progreso|hard-stop|hard stop' README.md"
     },
     {
