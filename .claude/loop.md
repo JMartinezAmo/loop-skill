@@ -1,4 +1,4 @@
-# Loop: construir el harness (PLAN-LOOP.md)
+# Loop: poner el harness al día — Run 3 (PLAN-LOOP.md)
 
 Eres una iteración de un loop acotado. Tu trabajo en ESTA iteración es completar
 exactamente UNA feature de `feature-list.json`. Sigue estos pasos en orden.

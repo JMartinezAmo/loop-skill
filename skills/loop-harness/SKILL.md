@@ -38,6 +38,43 @@ Antes de copiar nada, entrevista al usuario hasta tener respuestas concretas a:
 6. **Modo de ejecución**: interactivo (`/loop`, recomendado), headless
    (`scripts/loop-local.sh`) o tarea programada.
 
+### Clasifica el "done" de cada feature → su estrategia de verify
+
+El comando `verify` no es siempre un `grep`/`jq`. En la Fase 1, para cada feature
+clasifica qué tipo de "done" tiene y elige su verify en consecuencia. Un verify
+que solo comprueba que un archivo existe o compila NO demuestra que la feature
+funcione end-to-end (Boris tip 5: *"asegúrate de que Claude tenga forma de
+auto-verificarse end-to-end"*).
+
+| Tipo de "done" | Verify recomendado | Ejemplo |
+|---|---|---|
+| **(a) Objetivo / CLI / estructural** (default) | Comando determinista, exit 0 = hecho. Modo por defecto y, para checks objetivos, el más robusto (inmune al drift de evaluadores-LLM). | `npm test`, `jq -e`, `grep -q`, `bash -n`, `cargo build` |
+| **(b) Servicio / runtime / backend** | Un verify que **arranca el servidor entero** y le pega un smoke test e2e. Patrón `init.sh`: levanta el servicio, espera el healthcheck, hace la petición real y lo tumba. | `init.sh` arranca `npm start`, espera health, `curl -fs localhost:3000/health \| grep -q ok`, luego `kill` |
+| **(c) UI / visual / subjetivo** | NO un `grep`. El verify debe **navegar la app viva** vía un MCP de navegador (**Playwright** MCP o **Claude in Chrome**), o delegar en un **evaluador**-agente separado con su propio contexto y una **rúbrica** granular (5-15 iteraciones). | Playwright MCP que carga la página y asercia el DOM; o subagente evaluador con rúbrica de diseño |
+
+**Cómo elegirlo en la entrevista**: por cada feature pregunta *"¿el 'done' es
+objetivamente checkeable con un comando, o requiere ver la app levantada / juzgar
+calidad subjetiva?"*.
+
+- Objetivo → verify determinista (rama **a**, lo normal).
+- Runtime → verify tipo `init.sh` que arranca el servidor + smoke e2e (rama **b**;
+  el playbook §5 documenta el patrón "init.sh arranca server + e2e").
+- UI/subjetivo → MCP de navegador (Playwright / Claude in Chrome) o evaluador-agente
+  con rúbrica (rama **c**).
+
+**Dos modos de evaluador, y cuándo cada uno**:
+
+- **Determinista (default)**: el `verify` es un script. Correcto y superior para
+  todo lo objetivamente checkeable (tests, lint, build, contratos de API). No
+  deriva con los upgrades de modelo.
+- **Evaluador-agente (rama opcional)**: un subagente separado del generador, con
+  Playwright / Claude in Chrome y una rúbrica, para calidad subjetiva (diseño/UX)
+  que un `grep` no puede puntuar. Nunca el mismo agente que escribió el código
+  (queda "demasiado amable corrigiendo su propia tarea").
+
+Mantén el determinista como default; añade la rama runtime o la de evaluador-agente
+solo cuando el "done" de esa feature lo exige.
+
 Cierra la fase presentando la feature-list propuesta (id, título, verify) y
 pidiendo confirmación explícita.
 

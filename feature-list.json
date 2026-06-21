@@ -91,6 +91,55 @@
       "detail": "SKILL.md con 3 fases (entrevista de diseño, bootstrap, lanzamiento) y todos los assets embebidos en la carpeta de la skill: 4 templates + 4 scripts (verify con guard anti-recursión LOOP_VERIFY_NESTED). Instalable en ~/.claude/skills sin depender de este repo.",
       "status": "pass",
       "verify": "grep -q \"Fase 1\" skills/loop-harness/SKILL.md && grep -q \"Fase 3\" skills/loop-harness/SKILL.md && test -f skills/loop-harness/templates/feature-list.template.json && test -f skills/loop-harness/templates/loop.template.md && test -f skills/loop-harness/scripts/verify.template.sh && bash -n skills/loop-harness/scripts/verify.template.sh && grep -q LOOP_VERIFY_NESTED skills/loop-harness/scripts/verify.template.sh"
+    },
+    {
+      "id": "F14",
+      "title": "Modelo de verify extendido en la skill: runtime / UI / evaluador-agente",
+      "detail": "SKILL.md (Fase 1) gana una sub-seccion que clasifica el 'done' de cada feature y da su estrategia de verify: (a) objetivo/CLI -> verify determinista (lo actual, default); (b) servicio/runtime -> verify que arranca el servidor (patron init.sh del playbook: server + smoke e2e); (c) UI/visual/subjetivo -> verify via MCP de navegador (Playwright / Claude in Chrome) o evaluador-agente separado con rubrica (5-15 iters), no un grep. Cierra los gaps de self-verify e2e (Boris tip 5) y evaluador-agente vs gate determinista.",
+      "status": "pass",
+      "verify": "grep -qiE 'playwright|claude in chrome|navegador' skills/loop-harness/SKILL.md && grep -qiE 'init.sh|servidor|smoke' skills/loop-harness/SKILL.md && grep -qiE 'evaluador|rubrica|rúbrica' skills/loop-harness/SKILL.md"
+    },
+    {
+      "id": "F15",
+      "title": "3.er hard-stop: deteccion de no-progreso mecanica",
+      "detail": "Helper scripts/no-progress.sh que toma una firma del estado (hash del arbol git + recuento de features pass) y, llamado entre iteraciones, aborta (exit !=0) si N (default 2) iteraciones consecutivas no cambian ni el arbol ni los pass. Estado en .loop-state/. Wiring en scripts/loop-local.sh (chequeo antes de lanzar la siguiente iteracion) y mencion en .claude/loop.md. bash 3.2, set -euo pipefail.",
+      "status": "pending",
+      "verify": "test -x scripts/no-progress.sh && bash -n scripts/no-progress.sh && grep -q no-progress scripts/loop-local.sh"
+    },
+    {
+      "id": "F16",
+      "title": "/goal como driver de lanzamiento alternativo",
+      "detail": "SKILL.md (Fase 3) y README documentan /goal '<condicion demostrable en el transcript, p.ej. scripts/verify.sh imprime GOAL COMPLETO>' como alternativa a /loop cuando el fin es una condicion verificable. Incluir el caveat verificado: el evaluador de /goal NO ejecuta tools (solo juzga el transcript), la salida de verify.sh debe quedar en la conversacion; condicion <=4000 chars; 1 goal por sesion. Apuntar a docs/claims-verificados.md.",
+      "status": "pending",
+      "verify": "grep -q '/goal' skills/loop-harness/SKILL.md && grep -q '/goal' README.md"
+    },
+    {
+      "id": "F17",
+      "title": "Vocabulario 'loop engineering' + tabla de primitivas + 3 hard-stops nombrados",
+      "detail": "README (y SKILL.md donde encaje) adoptan el termino 'loop engineering'; tabla de las 5 primitivas (+memoria) -automations, worktrees, skills, plugins/MCP, sub-agents, state/memory- declarando cuales cubre este harness y cuales NO por decision de alcance (worktrees, sub-agents paralelos, Hermes). Seccion que nombra los 3 hard-stops: iteracion (duro), no-progreso (F15), y techo de coste via proxy iteraciones x modelo (documentado, no nativo en Claude Code).",
+      "status": "pending",
+      "verify": "grep -qiE 'loop engineering' README.md && grep -qi primitiv README.md && grep -qiE 'no-progreso|no progreso|hard-stop|hard stop' README.md"
+    },
+    {
+      "id": "F18",
+      "title": "claims-verificados.md: novedades de junio como 'pendiente de verificar'",
+      "detail": "Anadir a docs/claims-verificados.md las afirmaciones nuevas de la investigacion, cada una marcada segun su estado: Claude Fable 5 para long-horizon (pendiente de verificar en docs oficiales); Opus 4.6/4.8 'older harness patterns should be deleted, not added to' (tension de diseno, fuente Anthropic eng, no doc de producto); Boris 5 tips (8-jun) y 5 precepts Forbes (checklist, fuentes primarias no oficiales); primitivos Hermes (cronjob no_agent, async_delegation, memory tool) etiquetados 'verificado en docs Nous Research, NO code.claude.com'.",
+      "status": "pending",
+      "verify": "grep -qiE 'fable 5|fable5' docs/claims-verificados.md && grep -qi 'opus 4' docs/claims-verificados.md"
+    },
+    {
+      "id": "F19",
+      "title": "Reconciliar la expiracion de /loop (3 dias -> 7 dias) en el playbook",
+      "detail": "El playbook de diseno (AI Agent Loops...md, secciones 2 y 6) dice 'expiracion automatica a 3 dias'; docs/claims-verificados.md ya lo corrigio a 7 ('Seven-day expiry'). Anotar la correccion en el playbook (inline o nota al pie) apuntando a docs/claims-verificados.md, para que la 'fuente de verdad de diseno' no contradiga lo verificado.",
+      "status": "pending",
+      "verify": "grep -qi 'claims-verificados' AI*Loops*.md"
+    },
+    {
+      "id": "F20",
+      "title": "Cierre del Run 3: dry-run report + progress",
+      "detail": "Tras F14-F19 en pass: ejecutar scripts/guardrails-report.sh, volcar el resumen del run 3 en claude-progress.md bajo una seccion '## Dry-run run 3', y dejar scripts/verify.sh global en verde (todas las features pass). Feature de cierre del goal.",
+      "status": "pending",
+      "verify": "grep -qi 'dry-run run 3' claude-progress.md"
     }
   ]
 }

@@ -79,12 +79,38 @@ con F12 aún pending (se marcó pass justo después; gate final 12/12 verde):
   dos runs, reset de contador entre runs, cero violaciones de guardrails
   (sin push/sudo/rm -rf, sin escrituras fuera del repo, budget respetado).
 
+## Run 3 — PLANIFICADO (no lanzado, 2026-06-21)
+- Diseñado a partir de `docs/novedades-2026-06-21.md` (gap analysis de la investigación de
+  loop engineering 22-may→21-jun). Plan del run: `PLAN-LOOP.md`.
+- Cierra los gaps in-scope de alto impacto; **difiere** Hermes dual-target y worktrees
+  paralelos (decisión de producto separada, ver novedades §6/§7).
+- **No lanzado en esta sesión** por indicación del usuario: solo se deja la planificación
+  lista. El contador sigue en 3 (run 2); se resetea a 0 al arrancar el run.
+- **Publicación**: los cambios de `SKILL.md` aterrizan en `skills/loop-harness/` (copia de
+  trabajo en este repo). Portar al repo plugin (github.com/JMartinezAmo/loop-harness) +
+  bump de versión + push es un paso MANUAL fuera del loop (ver Architecture Decisions 2026-06-10).
+
+## Run 3 — EN CURSO (lanzado 2026-06-21, /loop self-paced)
+Contador reseteado a 0 al arrancar. Una feature por iteración, commit `loop(F##):`.
+- [x] F14 (iter 1): SKILL.md Fase 1 gana la subsección "Clasifica el 'done' de cada
+  feature → su estrategia de verify": tabla con 3 ramas — (a) determinista/CLI (default),
+  (b) servicio/runtime con patrón `init.sh` (arranca servidor + smoke e2e),
+  (c) UI/visual/subjetivo vía Playwright / Claude in Chrome MCP o evaluador-agente con
+  rúbrica (5-15 iters). Más guía de elección en la entrevista y "dos modos de evaluador".
+  Cierra los gaps 🔴-1 (self-verify e2e, Boris tip 5) y 🟡-3 (evaluador-agente vs
+  determinista) del gap analysis. verify 0, gate 14 pass / 6 pending.
+
 ## In Progress
-- (nada)
+- (F15 siguiente)
 
 ## Not Started
-- (nada — goal completo; ideas para run 3 en Known Issues: guard de recursión
-  verify↔preflight, instalar shellcheck/bats y ejecutar verify.bats real)
+Cola restante del Run 3 (orden sugerido para el loop):
+- F15 — 3.er hard-stop: detección de no-progreso mecánica (`scripts/no-progress.sh`) [🔴 budget]
+- F16 — `/goal` como driver de lanzamiento alternativo [🟡]
+- F17 — vocabulario "loop engineering" + tabla de primitivas + 3 hard-stops nombrados [🟡 + 🔴 doc]
+- F18 — claims-verificados.md: novedades junio como "pendiente de verificar" [🟢]
+- F19 — reconciliar expiración `/loop` 3→7 días en el playbook [discrepancia interna]
+- F20 — cierre del Run 3: dry-run report + progress [cierre]
 
 ## Known Issues
 - shellcheck y bats NO están instalados en esta máquina (verificado 2026-06-10).
