@@ -27,12 +27,27 @@ Spec: `SPEC.md`. Plan del run activo: `PLAN-LOOP.md`.
 | Modo | Cuándo | Cómo |
 |---|---|---|
 | `/loop` interactivo (**recomendado**) | Estás delante; quieres poder parar con Esc y ver cada iteración | Bare `/loop` en una sesión en este repo (usa `.claude/loop.md`) |
+| `/goal` (driver por condición) | El fin es una condición verificable y prefieres que la sesión itere sola hasta cumplirla | `/goal "scripts/verify.sh imprime GOAL COMPLETO"` (ver caveats abajo) |
 | Headless local | Run desatendido corto en esta máquina | `scripts/loop-local.sh [max_iter]` (cap 10, log en `loop.log`) |
 | Desktop / cloud scheduled tasks | Tareas recurrentes largas sin terminal abierta | Scheduled task que abre sesión en este repo con el mismo prompt |
 
-En los tres modos mandan los mismos guardrails: budget en
+En los cuatro modos mandan los mismos guardrails: budget en
 `.loop-state/iteration`, deny rules de `.claude/settings.json`, y solo
 `scripts/verify.sh` autoriza `status: "pass"`.
+
+### `/goal` como driver alternativo
+
+`/goal` (Claude Code v2.1.139+) mantiene la sesión trabajando hasta cumplir una
+condición, evaluada al final de cada turno. Encaja con este harness porque su
+cierre ya es una condición verificable. Sustituye al **driver** del loop (`/loop`),
+no al **gate** (`scripts/verify.sh` sigue siendo la única autoridad de `pass`).
+Caveats verificados (`docs/claims-verificados.md` → `/goal`):
+
+- El evaluador de `/goal` **NO ejecuta tools ni lee ficheros**: solo juzga lo que
+  ya está en el transcript. La salida de `scripts/verify.sh` debe quedar impresa en
+  la conversación en cada vuelta para que pueda cerrar el goal.
+- Condición **≤ 4.000 chars**; **1 goal por sesión**; requiere el trust dialog
+  aceptado y no funciona con `disableAllHooks`.
 
 ## Prompt de arranque (sesión fresca)
 

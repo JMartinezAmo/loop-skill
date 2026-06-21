@@ -110,7 +110,7 @@
       "id": "F16",
       "title": "/goal como driver de lanzamiento alternativo",
       "detail": "SKILL.md (Fase 3) y README documentan /goal '<condicion demostrable en el transcript, p.ej. scripts/verify.sh imprime GOAL COMPLETO>' como alternativa a /loop cuando el fin es una condicion verificable. Incluir el caveat verificado: el evaluador de /goal NO ejecuta tools (solo juzga el transcript), la salida de verify.sh debe quedar en la conversacion; condicion <=4000 chars; 1 goal por sesion. Apuntar a docs/claims-verificados.md.",
-      "status": "pending",
+      "status": "pass",
       "verify": "grep -q '/goal' skills/loop-harness/SKILL.md && grep -q '/goal' README.md"
     },
     {

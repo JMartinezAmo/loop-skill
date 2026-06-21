@@ -108,9 +108,16 @@ Contador reseteado a 0 al arrancar. Una feature por iteración, commit `loop(F##
   Smoke test validó baseline→1/2→abort. Cierra el gap 🔴-2 (no-progreso, parte mecánica;
   el techo de tokens/$ no es nativo en Claude Code → queda como proxy documentado en F17).
   verify 0, gate 15 pass / 5 pending.
+- [x] F16 (iter 3): `/goal` documentado como driver de lanzamiento alternativo en
+  SKILL.md (Fase 3) y README.md (fila en la tabla de modos + subsección con caveats).
+  Mensaje clave: `/goal` sustituye al *driver* (`/loop`), no al *gate* (`verify.sh`
+  sigue siendo única autoridad de `pass`). Caveats verificados incluidos: el evaluador
+  de `/goal` no ejecuta tools (la salida de verify.sh debe quedar en el transcript),
+  condición ≤4000 chars, 1 goal/sesión, v2.1.139+. Cierra el gap 🟡-4. verify 0,
+  gate 16 pass / 4 pending.
 
 ## In Progress
-- (F16 siguiente)
+- (F17 siguiente)
 
 ## Not Started
 Cola restante del Run 3 (orden sugerido para el loop):

@@ -113,6 +113,17 @@ pidiendo confirmación explícita.
 - **Interactivo (recomendado)**: di al usuario que escriba `/loop` (a secas:
   usa `.claude/loop.md` automáticamente; self-paced; se para con `Esc`; la
   task expira sola a los 7 días).
+- **`/goal` como driver alternativo** (cuando el fin es una condición verificable):
+  en vez de `/loop` (que itera por tiempo/turnos), `/goal "<condición demostrable en
+  el transcript>"` mantiene la sesión trabajando hasta cumplir esa condición. Encaja
+  con este harness porque su cierre YA es una condición verificable. Ejemplo:
+  `/goal "scripts/verify.sh imprime 'GOAL COMPLETO' con todas las features pass"`.
+  **Caveats verificados** (ver `docs/claims-verificados.md` → `/goal`, v2.1.139+):
+  el evaluador de `/goal` NO ejecuta tools ni lee ficheros — solo juzga lo que ya
+  está en la conversación, así que la salida de `scripts/verify.sh` debe quedar
+  impresa en el transcript en cada vuelta; la condición ≤ 4.000 chars; 1 goal por
+  sesión. `/goal` sustituye al *driver* del loop, NO al gate: `verify.sh` sigue
+  siendo la única autoridad de `pass`.
 - **Headless**: `scripts/loop-local.sh [max_iter]` — cap duro, log en
   `loop.log`, checkpoint commit por iteración.
 - **Al volver del run**: `scripts/guardrails-report.sh` (resumen), `git log
