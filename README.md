@@ -4,8 +4,44 @@ Harness reutilizable para ejecutar loops autónomos de Claude Code con
 guardrails: una feature por iteración, gate ejecutable que decide pass/fail,
 budget duro de iteraciones y progress file persistente.
 
+**Stack:** bash + jq + markdown — cero frameworks, cero dependencias pesadas, así que
+se copia a cualquier repo y corre en cualquier sitio (probado en macOS bash 3.2).
+
 Fuente de verdad de diseño: `AI Agent Loops de Coding en 2026….md`.
 Spec: `SPEC.md`. Plan del run activo: `PLAN-LOOP.md`.
+
+## Empezar rápido
+
+**¿Quieres montar este harness en TU repo?** (es el caso principal). La vía fácil es
+pedírselo a Claude Code en una sesión abierta en tu proyecto, con cualquiera de estas
+frases:
+
+> «Monta el harness de loops en este repo» · «Prepara este repo para un loop» ·
+> «Quiero que Claude programe solo en bucle» · «Diseña el loop para esta app»
+
+Eso dispara la skill [`loop-harness`](skills/loop-harness/SKILL.md), que trabaja en 3
+fases y deja el repo listo para lanzar:
+
+1. **Diseño** — te entrevista hasta convertir tu backlog en una `feature-list.json`
+   donde **cada feature tiene un comando `verify` (exit 0 = hecha)**. Clasifica el
+   "done" de cada feature (objetivo/CLI · servicio/runtime · UI/visual) y elige su
+   estrategia de verificación.
+2. **Bootstrap** — copia el gate (`scripts/verify.sh`), las plantillas y crea el estado
+   (`.loop-state/`, `claude-progress.md`), ajustados a tu stack y tu budget.
+3. **Lanzamiento** — arranca el loop (`/loop`) y te explica cómo volver al run.
+
+**Instalar la skill** (para que Claude Code la ofrezca en cualquier repo): cópiala a
+`~/.claude/skills/loop-harness/` o instálala como plugin. Es autocontenida (lleva sus
+`templates/` y `scripts/` dentro), no depende de este repo.
+
+**Manual (sin la skill):** copia `templates/` + `scripts/` a tu repo, renombra los
+`*.template.*` a su destino, sustituye los `<placeholders>` y rellena `feature-list.json`
+con tus features reales. Regla de oro: si una feature no tiene `verify` automatizable,
+pártela hasta que lo tenga.
+
+**¿Solo quieres ver cómo funciona este repo?** Clónalo y, en una sesión de Claude Code
+abierta aquí, escribe `/loop` (usa `.claude/loop.md`). `scripts/verify.sh` es el gate que
+decide cuándo el run terminó.
 
 ## Estructura
 
@@ -17,10 +53,14 @@ Spec: `SPEC.md`. Plan del run activo: `PLAN-LOOP.md`.
 | `.loop-state/iteration` | Contador del budget (máx 10 por run) |
 | `scripts/verify.sh` | El gate: schema, lint, budget y re-verificación de cada pass |
 | `scripts/preflight.sh` | Ritual de arranque automatizado |
+| `scripts/no-progress.sh` | 3.er hard-stop: aborta si N iteraciones no cambian árbol ni `pass` |
+| `scripts/guardrails-report.sh` | Audit trail post-run (iteraciones, commits, features por estado) |
 | `scripts/setup-dev.sh` | Detección del toolchain (shellcheck, bats) con instrucciones |
 | `scripts/loop-local.sh` | Loop Ralph headless acotado |
-| `templates/` | Plantillas para montar el harness en otro repo |
-| `skills/loop-harness/` | Skill empaquetable que bootstrapea todo esto |
+| `templates/` | Plantillas (`*.template.*`) para montar el harness en otro repo a mano |
+| `skills/loop-harness/` | Skill empaquetable (autocontenida) que bootstrapea todo esto |
+| `docs/` | `claims-verificados.md` (claims del playbook vs docs oficiales) y notas del run |
+| `tests/` | Tests bats del gate (`verify.bats`) |
 
 ## Modos de ejecución: cuándo usar cada uno
 
@@ -106,8 +146,15 @@ scripts/guardrails-report.sh si existe, o un resumen manual de git log.
    `scripts/guardrails-report.sh`. Si quedan features: `echo 0 > .loop-state/iteration`
    y segundo run con contexto fresco.
 
-## Montar el harness en otro repo
+## Cómo lo invoca Claude Code
 
-Usa la skill `skills/loop-harness/SKILL.md` (o copia `templates/` a mano y
-sustituye los placeholders). Regla de oro del checklist: si una feature no
-tiene `verify` automatizable, redáctala hasta que lo tenga o pártela.
+Este repo está pensado para que un agente (Claude Code y similares) lo consuma sin
+fricción: la skill `loop-harness` es autodescriptiva (frontmatter `name` + `description`
+con frases de activación), el gate es un único comando (`scripts/verify.sh`, exit 0 =
+verde) y todo el estado vive en ficheros de texto (`feature-list.json`,
+`claude-progress.md`). Un agente puede leer el estado, completar una feature, verificar
+y commitear sin contexto previo de la conversación.
+
+## Licencia
+
+MIT — ver [`LICENSE`](LICENSE). Úsalo, cópialo y adáptalo libremente.
