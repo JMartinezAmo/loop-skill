@@ -134,13 +134,39 @@ Contador reseteado a 0 al arrancar. Una feature por iteración, commit `loop(F##
   correcciones inline (3→7 días, "Seven-day expiry") apuntando a
   `docs/claims-verificados.md`, para que la fuente de verdad de diseño no contradiga
   lo verificado. verify 0, gate 19 pass / 1 pending.
+- [x] F20 (iter 7): cierre del run 3. Ejecutado `scripts/guardrails-report.sh`,
+  volcado el resumen en la sección "Dry-run run 3" (abajo), y gate final en verde con
+  todas las features pass → `verify.sh` imprime "GOAL COMPLETO". verify 0, gate 20/20.
+
+## Dry-run run 3 (cierre, 2026-06-21)
+
+Salida real de `scripts/guardrails-report.sh` en la iteración 7 (F20 aún pending; se
+marcó pass justo después → gate final **20/20 GOAL COMPLETO**):
+
+- Iteraciones consumidas: **7/10** (margen de 3 sobre budget; el plan preveía 7-10).
+- Trabajo del run 3: F14–F19 (6 features de producto) + F20 de cierre, **una feature
+  por iteración**, commit `loop(F##):` en cada una.
+- Estado en el report: 19 pass / 1 pending / 0 fail; tras marcar F20: **20 pass /
+  0 pending / 0 fail**.
+- Commits `loop()` acumulados (3 runs): 21. Ventana global: 2026-06-10 → 2026-06-21.
+- Gaps del gap analysis cerrados este run: 🔴-1 self-verify e2e/UI (F14), 🔴-2 3.er
+  hard-stop no-progreso mecánico (F15) + techo de coste como proxy documentado (F17),
+  🟡-3 evaluador-agente (F14), 🟡-4 `/goal` driver (F16), 🟡-5 naming + alcance (F17),
+  🟢-8 claims sin verificar (F18), + discrepancia interna 3→7 días (F19).
+- **Diferido (no deuda)**: Hermes dual-target (novedades §6) y worktrees paralelos + N
+  agentes (§7) — decisión de producto separada, fuera de este run.
+- Guardrails respetados: cero escrituras fuera del repo (los cambios de `SKILL.md`
+  aterrizan en `skills/loop-harness/` dentro del repo), cero push/sudo/rm -rf, budget
+  7/10, ningún abort condition disparado.
+- **Paso manual posterior (fuera del loop)**: portar los cambios netos de
+  `skills/loop-harness/` al repo plugin `github.com/JMartinezAmo/loop-harness` + bump
+  de versión en `plugin.json` + push.
 
 ## In Progress
-- (F20: cierre del run)
+- (nada — Run 3 cerrado, goal 20/20 completo)
 
 ## Not Started
-Cola restante del Run 3 (orden sugerido para el loop):
-- F20 — cierre del Run 3: dry-run report + progress [cierre]
+- (nada — F14–F20 completadas; siguiente trabajo = decisión de producto: Hermes / worktrees)
 
 ## Known Issues
 - shellcheck y bats NO están instalados en esta máquina (verificado 2026-06-10).

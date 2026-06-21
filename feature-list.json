@@ -138,7 +138,7 @@
       "id": "F20",
       "title": "Cierre del Run 3: dry-run report + progress",
       "detail": "Tras F14-F19 en pass: ejecutar scripts/guardrails-report.sh, volcar el resumen del run 3 en claude-progress.md bajo una seccion '## Dry-run run 3', y dejar scripts/verify.sh global en verde (todas las features pass). Feature de cierre del goal.",
-      "status": "pending",
+      "status": "pass",
       "verify": "grep -qi 'dry-run run 3' claude-progress.md"
     }
   ]
