@@ -67,3 +67,19 @@ Fuentes leídas completas: [docs/en/goal](https://code.claude.com/docs/en/goal),
 - ~~Monitor tool como alternativa a polling~~: VERIFICADO en F11 (ver tabla Monitor arriba).
 - Detalle de plugin monitors (docs/en/plugins-reference#monitors): referenciado pero no leído.
 - Claims sobre Hermes/OpenClaw/Loom: fuera del alcance del harness; sin verificar.
+
+## Ampliación F18 (run 3, 2026-06-21): novedades de la investigación de junio
+
+De `docs/novedades-2026-06-21.md` (gap analysis de la investigación de loop engineering
+22-may→21-jun). Cada claim con su estado. Regla del repo: nada de esto se usa como hecho
+hasta confirmarlo en docs oficiales (code.claude.com / docs.claude.com). Leyenda:
+✓ verificado · ◑ fuente primaria no oficial · ⚠ pendiente de verificar.
+
+| Claim nuevo | Estado | Nota |
+|---|---|---|
+| **Claude Fable 5 idóneo para long-horizon agentic autonomy** (Linas, Substack) | ⚠ Pendiente de verificar | El entorno confirma que Fable 5 existe (model id `claude-fable-5`); la *idoneidad para long-horizon* es claim de fuente secundaria, no verificado en docs oficiales |
+| **Opus 4.6/4.8: "older harness patterns should be deleted, not added to"** (Anthropic eng, 18-may/24-mar) | ⚠ Tensión de diseño, no doc de producto | Fuente Anthropic engineering, no doc de producto. Tensión directa con este repo (que añade ceremonia): con Opus 4.8, ¿cuánto scaffolding es reducible? Anotado como pregunta de diseño abierta, NO como mandato |
+| **Boris Cherny — 5 tips (8-jun)**, esp. tip 5 "self-verify end-to-end" | ◑ Fuente primaria no oficial | Útil como checklist; citable pero no "doc oficial". El tip 5 motivó F14 |
+| **Forbes — 5 precepts (17-jun)** | ◑ Fuente primaria no oficial | Checklist; no doc de producto |
+| **Primitivos Hermes**: `cronjob(no_agent=True)` (watchdog cero-tokens), `delegate_task_async` (#5586), `memory` tool cross-session | ✓ Verificado en docs Nous Research, **NO** en code.claude.com | Fuera del alcance del harness Claude-only (novedades §6). Etiquetado explícito: producto Hermes, no Claude Code |
+| **Codex `/goal` cap 4.000 chars** | ✓ Coincide con el cap de `/goal` de Claude ya verificado (F11) | Misma cifra; refuerza el caveat de F16 |

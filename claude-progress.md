@@ -122,9 +122,16 @@ Contador reseteado a 0 al arrancar. Una feature por iteración, commit `loop(F##
   como proxy iteraciones×modelo — Claude Code no tiene gate de $ nativo). Cierra el gap
   🟡-5 (naming + honestidad de alcance) y nombra los 3 hard-stops del 🔴-2. verify 0,
   gate 17 pass / 3 pending.
+- [x] F18 (iter 5): `docs/claims-verificados.md` gana la sección "Ampliación F18" con
+  las novedades de junio etiquetadas por estado (✓/◑/⚠): Fable 5 long-horizon (⚠
+  pendiente), Opus 4.6/4.8 "delete don't add" (⚠ tensión de diseño, fuente eng no
+  producto), Boris 5 tips + Forbes 5 precepts (◑ primaria no oficial), primitivos Hermes
+  (✓ en docs Nous Research, NO code.claude.com), Codex /goal cap 4000 (✓ coincide).
+  Cierra el gap 🟢-8 (disciplina del repo: anotar claims sin verificar). verify 0,
+  gate 18 pass / 2 pending.
 
 ## In Progress
-- (F18 siguiente)
+- (F19 siguiente)
 
 ## Not Started
 Cola restante del Run 3 (orden sugerido para el loop):

@@ -124,7 +124,7 @@
       "id": "F18",
       "title": "claims-verificados.md: novedades de junio como 'pendiente de verificar'",
       "detail": "Anadir a docs/claims-verificados.md las afirmaciones nuevas de la investigacion, cada una marcada segun su estado: Claude Fable 5 para long-horizon (pendiente de verificar en docs oficiales); Opus 4.6/4.8 'older harness patterns should be deleted, not added to' (tension de diseno, fuente Anthropic eng, no doc de producto); Boris 5 tips (8-jun) y 5 precepts Forbes (checklist, fuentes primarias no oficiales); primitivos Hermes (cronjob no_agent, async_delegation, memory tool) etiquetados 'verificado en docs Nous Research, NO code.claude.com'.",
-      "status": "pending",
+      "status": "pass",
       "verify": "grep -qiE 'fable 5|fable5' docs/claims-verificados.md && grep -qi 'opus 4' docs/claims-verificados.md"
     },
     {
