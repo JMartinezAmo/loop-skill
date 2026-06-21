@@ -21,7 +21,7 @@
 
 ### Infraestructura de loops
 - **Claude Code Desktop Scheduled Tasks** (lanzado antes de Junio 2026): tareas persistentes que sobreviven reinicios, con worktree isolation por run, catch-up de hasta 7 días, y gestión de permisos por tarea.[^4]
-- **`/loop` CLI**: comando in-session que soporta cron expressions, hasta 50 tasks por sesión, con expiración automática a 3 días para limitar loops olvidados.[^4]
+- **`/loop` CLI**: comando in-session que soporta cron expressions, hasta 50 tasks por sesión, con expiración automática a 3 días para limitar loops olvidados.[^4] **[Corrección 2026-06-21: son 7 días ("Seven-day expiry"), no 3 — verificado contra docs oficiales en `docs/claims-verificados.md`.]**
 - **Three-agent harness de Anthropic** (Marzo 2026): separación explícita planner/generator/evaluator. El evaluator usa Playwright MCP para navegar páginas en vivo, con criterios de grading definidos y 5-15 iteraciones por run, hasta 4 horas.[^3]
 - **Context Engineering como disciplina:** Anthropic publica un post de referencia sobre su pipeline de 5 compaction stages (Budget Reduction → Snip → Microcompact → Context Collapse → Auto-Compact), ejecutadas secuencialmente antes de cada llamada al modelo.[^5][^6]
 
@@ -313,7 +313,7 @@ claude --worktree feature-dashboard &
 ## 6. Ejemplos Reales Recientes con Links
 
 ### Claude Code `/loop` (CLI)
-El comando `/loop` soporta intervalos cron, hasta 50 tasks por sesión, y expiración automática a 3 días. Uso real:
+El comando `/loop` soporta intervalos cron, hasta 50 tasks por sesión, y expiración automática a ~~3 días~~ **7 días** (corregido 2026-06-21; ver `docs/claims-verificados.md` → "Seven-day expiry"). Uso real:
 ```
 /loop 30m check error logs and create PRs for actionable errors
 /loop check build every 2 hours

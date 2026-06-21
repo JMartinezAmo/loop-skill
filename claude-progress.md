@@ -129,16 +129,17 @@ Contador reseteado a 0 al arrancar. Una feature por iteración, commit `loop(F##
   (✓ en docs Nous Research, NO code.claude.com), Codex /goal cap 4000 (✓ coincide).
   Cierra el gap 🟢-8 (disciplina del repo: anotar claims sin verificar). verify 0,
   gate 18 pass / 2 pending.
+- [x] F19 (iter 6): reconciliada la discrepancia interna del playbook. `AI Agent
+  Loops…md` (líneas 24 y 316) decía "expiración automática a 3 días"; añadidas
+  correcciones inline (3→7 días, "Seven-day expiry") apuntando a
+  `docs/claims-verificados.md`, para que la fuente de verdad de diseño no contradiga
+  lo verificado. verify 0, gate 19 pass / 1 pending.
 
 ## In Progress
-- (F19 siguiente)
+- (F20: cierre del run)
 
 ## Not Started
 Cola restante del Run 3 (orden sugerido para el loop):
-- F16 — `/goal` como driver de lanzamiento alternativo [🟡]
-- F17 — vocabulario "loop engineering" + tabla de primitivas + 3 hard-stops nombrados [🟡 + 🔴 doc]
-- F18 — claims-verificados.md: novedades junio como "pendiente de verificar" [🟢]
-- F19 — reconciliar expiración `/loop` 3→7 días en el playbook [discrepancia interna]
 - F20 — cierre del Run 3: dry-run report + progress [cierre]
 
 ## Known Issues

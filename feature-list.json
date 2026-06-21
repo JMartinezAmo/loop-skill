@@ -131,7 +131,7 @@
       "id": "F19",
       "title": "Reconciliar la expiracion de /loop (3 dias -> 7 dias) en el playbook",
       "detail": "El playbook de diseno (AI Agent Loops...md, secciones 2 y 6) dice 'expiracion automatica a 3 dias'; docs/claims-verificados.md ya lo corrigio a 7 ('Seven-day expiry'). Anotar la correccion en el playbook (inline o nota al pie) apuntando a docs/claims-verificados.md, para que la 'fuente de verdad de diseno' no contradiga lo verificado.",
-      "status": "pending",
+      "status": "pass",
       "verify": "grep -qi 'claims-verificados' AI*Loops*.md"
     },
     {
