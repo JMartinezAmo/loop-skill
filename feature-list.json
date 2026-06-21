@@ -103,7 +103,7 @@
       "id": "F15",
       "title": "3.er hard-stop: deteccion de no-progreso mecanica",
       "detail": "Helper scripts/no-progress.sh que toma una firma del estado (hash del arbol git + recuento de features pass) y, llamado entre iteraciones, aborta (exit !=0) si N (default 2) iteraciones consecutivas no cambian ni el arbol ni los pass. Estado en .loop-state/. Wiring en scripts/loop-local.sh (chequeo antes de lanzar la siguiente iteracion) y mencion en .claude/loop.md. bash 3.2, set -euo pipefail.",
-      "status": "pending",
+      "status": "pass",
       "verify": "test -x scripts/no-progress.sh && bash -n scripts/no-progress.sh && grep -q no-progress scripts/loop-local.sh"
     },
     {

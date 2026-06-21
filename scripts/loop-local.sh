@@ -19,6 +19,8 @@ command -v claude >/dev/null 2>&1 || { echo "claude no está en PATH" >&2; exit 
 [ -f .claude/loop.md ] || { echo "falta .claude/loop.md" >&2; exit 1; }
 
 mkdir -p .loop-state
+# 3.er hard-stop: resetea el detector de no-progreso al inicio del run.
+[ -x scripts/no-progress.sh ] && scripts/no-progress.sh reset >> loop.log 2>&1 || true
 echo "=== loop-local: arranque $(date '+%Y-%m-%d %H:%M:%S') (max $MAX) ===" >> loop.log
 
 for i in $(seq 1 "$MAX"); do
@@ -42,6 +44,15 @@ for i in $(seq 1 "$MAX"); do
   # Commit de seguridad (checkpoint) si el agente dejó cambios sin commitear
   if ! git diff --quiet || ! git diff --cached --quiet; then
     git add -A && git commit -m "loop-local: checkpoint iteración $i" >> loop.log 2>&1 || true
+  fi
+
+  # 3.er hard-stop (no-progreso mecánico): si N iteraciones seguidas no cambian
+  # ni el árbol git ni el nº de features pass, abortar antes de gastar la siguiente.
+  if [ -x scripts/no-progress.sh ]; then
+    if ! scripts/no-progress.sh 2>&1 | tee -a loop.log; then
+      echo "Hard-stop de no-progreso disparado. Fin del loop." | tee -a loop.log
+      break
+    fi
   fi
 
   sleep 2

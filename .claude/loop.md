@@ -12,6 +12,11 @@ exactamente UNA feature de `feature-list.json`. Sigue estos pasos en orden.
 - Si `scripts/verify.sh` reporta que el goal ya está completo (todas las features
   `pass`): escribe el cierre en `claude-progress.md`, ejecuta
   `scripts/guardrails-report.sh` si existe, y termina el loop.
+- 3.er hard-stop (no-progreso mecánico): si esta iteración cerró sin cambiar el
+  árbol git ni el nº de features `pass`, y la anterior tampoco, estás estancado.
+  En modo headless `scripts/no-progress.sh` lo detecta y aborta solo; en `/loop`
+  interactivo, si te ves repitiendo una iteración sin mover el gate, PARA y pide
+  revisión humana en vez de quemar budget.
 
 ## 1. Ritual de arranque
 

@@ -99,13 +99,21 @@ Contador reseteado a 0 al arrancar. Una feature por iteración, commit `loop(F##
   rúbrica (5-15 iters). Más guía de elección en la entrevista y "dos modos de evaluador".
   Cierra los gaps 🔴-1 (self-verify e2e, Boris tip 5) y 🟡-3 (evaluador-agente vs
   determinista) del gap analysis. verify 0, gate 14 pass / 6 pending.
+- [x] F15 (iter 2): `scripts/no-progress.sh` — 3.er hard-stop MECÁNICO. Firma del
+  estado = hash del árbol git commiteado + hash de cambios sin commitear + recuento
+  de features `pass`; aborta (exit 3) si N (default 2, override `NO_PROGRESS_LIMIT`)
+  iteraciones consecutivas no mueven la firma. Estado en `.loop-state/no-progress-{sig,count}`,
+  subcomando `reset`. Cableado en `loop-local.sh` (reset al arrancar + chequeo tras el
+  checkpoint commit de cada iteración → `break`) y mención en `.claude/loop.md`.
+  Smoke test validó baseline→1/2→abort. Cierra el gap 🔴-2 (no-progreso, parte mecánica;
+  el techo de tokens/$ no es nativo en Claude Code → queda como proxy documentado en F17).
+  verify 0, gate 15 pass / 5 pending.
 
 ## In Progress
-- (F15 siguiente)
+- (F16 siguiente)
 
 ## Not Started
 Cola restante del Run 3 (orden sugerido para el loop):
-- F15 — 3.er hard-stop: detección de no-progreso mecánica (`scripts/no-progress.sh`) [🔴 budget]
 - F16 — `/goal` como driver de lanzamiento alternativo [🟡]
 - F17 — vocabulario "loop engineering" + tabla de primitivas + 3 hard-stops nombrados [🟡 + 🔴 doc]
 - F18 — claims-verificados.md: novedades junio como "pendiente de verificar" [🟢]
